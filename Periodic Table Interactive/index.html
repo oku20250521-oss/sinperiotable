@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- ================= BASIC META ================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    Interactive Periodic Table of Elements (Sinhala & English) | Atomic Structure & Bohr Model
+  </title>
+
+  <meta name="description"
+    content="Explore an interactive periodic table of elements with Sinhala and English names, atomic structure, Bohr model, electron configuration, valence electrons, temperature effects, and chemistry tools for students and teachers." />
+
+  <meta name="keywords"
+    content="interactive periodic table, chemistry periodic table, atomic structure, bohr model, electron configuration, valence electrons, sinhala chemistry, chemistry for students, science education, 3D atom model" />
+
+  <meta name="author" content="Interactive Periodic Table Project" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://YOUR-SITE-URL.netlify.app/" />
+
+  <!-- ================= OPEN GRAPH ================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title"
+    content="Interactive Periodic Table of Elements | Sinhala & English Chemistry" />
+  <meta property="og:description"
+    content="Learn chemistry using an interactive periodic table with atomic models, Bohr diagrams, Sinhala translations, and educational visualizations." />
+  <meta property="og:url" content="https://YOUR-SITE-URL.netlify.app/" />
+  <meta property="og:image" content="https://YOUR-SITE-URL.netlify.app/og-image.png" />
+
+  <!-- ================= TWITTER ================= -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title"
+    content="Interactive Periodic Table | Chemistry Learning Tool" />
+  <meta name="twitter:description"
+    content="An educational periodic table with Sinhala & English element names, atomic structure, and Bohr models." />
+  <meta name="twitter:image" content="https://YOUR-SITE-URL.netlify.app/og-image.png" />
+
+  <!-- ================= FONTS ================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- ================= TAILWIND ================= -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          gridTemplateColumns: {
+            '18': 'repeat(18, minmax(48px, 1fr))'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ================= STRUCTURED DATA ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalApplication",
+    "name": "Interactive Periodic Table of Elements",
+    "description": "Interactive chemistry learning platform featuring the periodic table, atomic structure, Bohr models, Sinhala and English element names, and temperature-based properties.",
+    "applicationCategory": "EducationalApplication",
+    "learningResourceType": "Interactive Simulation",
+    "educationalLevel": ["Secondary", "Higher Education"],
+    "inLanguage": ["en", "si"],
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Organization",
+      "name": "Interactive Periodic Table Project"
+    }
+  }
+  </script>
+
+  <!-- ================= STYLES ================= -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="bg-gray-100 dark:bg-slate-900 text-gray-900 dark:text-gray-100 font-[Inter]">
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md">
+  <div class="max-w-[1400px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
+    <h1 class="text-lg md:text-xl font-semibold">
+      Interactive Periodic Table of Elements
+    </h1>
+
+    <div class="flex items-center gap-2 flex-wrap">
+
+      <!-- SEARCH -->
+      <input
+        class="element-search px-3 py-1.5 rounded-md text-sm
+               bg-white text-gray-900
+               dark:bg-slate-800 dark:text-gray-100
+               border border-gray-300 dark:border-slate-600
+               focus:outline-none focus:ring-2 focus:ring-sky-400"
+        type="text"
+        placeholder="Search (H, Hydrogen, 1)"
+        aria-label="Search chemical elements"
+      />
+
+      <!-- DONATE -->
+      <form action="https://www.paypal.com/donate" method="post" target="_blank">
+        <input type="hidden" name="hosted_button_id" value="GDCBESUNYEQLE" />
+        <button
+          type="submit"
+          class="px-5 py-2.5 bg-pink-600 text-white font-semibold uppercase
+                 rounded-lg shadow-md hover:bg-pink-700 hover:shadow-xl
+                 transition-all duration-300 transform hover:-translate-y-1
+                 flex items-center gap-2"
+          title="Support this educational project"
+        >
+          💖 Donate <span class="animate-pulse">💳</span>
+        </button>
+      </form>
+
+      <!-- LANGUAGE -->
+      <button id="language-toggle"
+        class="px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-sm"
+        title="Switch Language">
+        EN
+      </button>
+
+      <!-- DARK MODE -->
+      <button id="dark-mode-toggle"
+        class="px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-sm">
+        🌞
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<!-- ================= SEO INTRO (HIDDEN) ================= -->
+<section class="sr-only">
+  <h2>Interactive Chemistry Periodic Table</h2>
+  <p>
+    Learn chemistry using an interactive periodic table featuring atomic structure,
+    Bohr models, electron configuration, valence electrons, temperature effects,
+    and Sinhala & English translations.
+  </p>
+</section>
+
+<!-- ================= TEMPERATURE ================= -->
+<div id="temp-control"
+  class="mb-4 max-w-[1400px] mx-auto px-4 flex flex-wrap items-center gap-3"
+  aria-label="Temperature control for elements">
+
+  <button id="room-temp-btn"
+    class="px-3 py-1 rounded-md bg-gray-200 text-gray-800
+           dark:bg-gray-700 dark:text-gray-200 hover:bg-gray-300
+           dark:hover:bg-gray-600 transition">
+    Room Temp 25 °C
+  </button>
+
+  <input type="range" id="temp-slider" min="0" max="6000" value="298" class="flex-1">
+  <output id="temp-output">298 K | 25 °C | 77 °F</output>
+</div>
+
+<!-- ================= LEGEND ================= -->
+<div id="legend"
+  class="mb-4 max-w-[1400px] mx-auto px-4"
+  aria-label="Element category legend"></div>
+
+<div id="filter-buttons" style="display:none;" aria-hidden="true"></div>
+
+<!-- ================= PERIODIC TABLE ================= -->
+<section class="w-full overflow-x-auto max-w-[1600px] mx-auto px-4">
+  <div id="periodic-table"
+    class="grid grid-cols-18 gap-[2px] sm:gap-1 min-w-[1100px] sm:min-w-[1200px]"
+    aria-label="Main periodic table"></div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+<section class="max-w-[1600px] mx-auto px-4 mt-6 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
+
+  <div class="overflow-x-auto">
+    <div id="periodic-table-2"
+      class="grid grid-cols-18 gap-[2px] min-w-[1100px] sm:min-w-[1200px]"
+      aria-label="Extended periodic table"></div>
+  </div>
+
+  <aside id="hover-panel"
+    class="bg-white dark:bg-slate-800 rounded-lg shadow-md p-3
+           sticky top-24 h-fit max-h-[calc(100vh-120px)] overflow-y-auto"
+    aria-label="Element details panel">
+
+    <div class="flex justify-between items-center mb-2">
+      <h2 id="hover-name" class="font-semibold">Hover over an element</h2>
+      <button id="panel-lang-toggle" class="text-sm px-2 py-1 rounded">EN</button>
+    </div>
+
+    <table class="w-full text-sm">
+      <tbody id="hover-details"></tbody>
+    </table>
+  </aside>
+</section>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="element-data.js"></script>
+<script src="element-names-si.js"></script>
+<script src="ui-text-si.js"></script>
+<script src="script.js"></script>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-10 bg-slate-950 text-slate-300">
+  <div class="max-w-[1400px] mx-auto px-4 py-6 text-center text-sm space-y-1">
+    <p>© 2026 Interactive Periodic Table</p>
+    <p>Built for education • Chemistry • Science</p>
+    <p class="text-slate-500">All data provided for learning purposes only</p>
+  </div>
+</footer>
+
+</body>
+</html>
